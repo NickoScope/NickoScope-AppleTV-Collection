@@ -1,4 +1,5 @@
 // @id waterfront_dusk
+// @level 2
 // @name.en Waterfront at Dusk
 // @name.ru Набережная в сумерках
 // @clock corner

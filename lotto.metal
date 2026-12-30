@@ -1,4 +1,5 @@
 // @id lotto
+// @level 2
 // @name.en Lotto clock
 // @name.ru Часы-лото
 // @clock none

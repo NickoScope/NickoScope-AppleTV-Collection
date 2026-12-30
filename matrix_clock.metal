@@ -1,4 +1,5 @@
 // @id matrix_clock
+// @level 2
 // @name.en Matrix clock
 // @name.ru Часы «Матрица»
 // @clock none

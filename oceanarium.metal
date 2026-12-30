@@ -1,4 +1,5 @@
 // @id oceanarium
+// @level 2
 // @name.en Oceanarium
 // @name.ru Океанариум
 // @clock corner

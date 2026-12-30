@@ -1,4 +1,5 @@
 // @id clock
+// @level 2
 // @name.en Clock
 // @name.ru Часы
 // @clock none

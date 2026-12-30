@@ -1,4 +1,5 @@
 // @id flap_clock
+// @level 2
 // @name.en Flip wall clock
 // @name.ru Настенные перекидные часы
 // @clock none

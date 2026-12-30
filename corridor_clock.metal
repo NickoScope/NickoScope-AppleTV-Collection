@@ -1,13 +1,102 @@
 // @id corridor_clock
+// @level 2
 // @name.en Corridor clock
 // @name.ru Часы-коридор
 // @clock none
 // Is the cell a wall. The way is two cells wide and runs on for ever; here and there a recess opens in a side wall.
 static bool solid(float2 cell) {
-  if (cell.y == 0.0 || cell.y == -1.0) return false;
+  if (cell.y == 0.0 || cell.y == -1.0 || cell.y == 8.0 || cell.y == 9.0 || cell.y == -9.0 || cell.y == -10.0) return false;
+  float m16 = fmod(cell.x + 16000.0, 16.0);
+  if ((m16 == 5.0 || m16 == 6.0) && cell.y > -9.0 && cell.y < 8.0) {     // a cross way: to the north, to the south, or both
+    float k = fmod(floor((cell.x + 16000.0) / 16.0) * 5.0 + 1.0, 3.0);
+    if (k == 0.0 || (k == 1.0 && cell.y > 0.0) || (k == 2.0 && cell.y < -1.0)) return false;
+  }
   // (whole numbers only, so the app can know the same walls: `PanelPlayer.corridorSolid`)
   if (cell.y == 1.0 || cell.y == -2.0) return fmod(cell.x + 8000.0, 8.0) < 4.0 || fmod(cell.x * 3.0 + cell.y + 24002.0, 7.0) >= 2.0;
   return true;
+}
+
+// A creature of the station where it stands. q is in metres from the point at eye height straight before it (x across,
+// y up; the floor is at -0.5). kind 1 the watcher, 2 the crawler, 3 the sentinel. state 0 or more: seconds since it was
+// struck; below 0: how far it has fallen apart. Returns its colour, and in a how much of the point it covers.
+static float4 creature(float2 q, int kind, float state, float t, float seed) {
+  const float e = 0.006;
+  float3 col = float3(0.0);
+  float a = 0.0;
+  if (kind == 1) {
+    float2 b = q - float2(0.0, 0.06 + 0.05 * sin(t * 2.6 + seed));
+    float r = length(b);
+    a = smoothstep(e, -e, r - 0.19);
+    col = float3(0.17, 0.19, 0.23) * (0.40 + 1.0 * smoothstep(0.26, -0.22, b.x * 0.5 - b.y));
+    col *= 1.0 - 0.55 * smoothstep(0.012, 0.004, abs(r - 0.140));
+    float2 le = b - float2(0.025 * sin(t * 0.9 + seed), -0.01);
+    float lens = length(le);
+    col = mix(col, float3(0.010), smoothstep(0.098, 0.088, lens));
+    col = mix(col, float3(0.15, 0.95, 1.00) * (0.35 + 1.5 * smoothstep(0.078, 0.02, lens)), smoothstep(0.080, 0.072, lens));
+    col = mix(col, float3(0.0, 0.02, 0.03), smoothstep(0.030, 0.023, lens));
+    col += float3(1.0) * smoothstep(0.014, 0.006, length(le - float2(-0.030, 0.032)));
+    float ant = min(sdSeg(b, float2(-0.08, 0.17), float2(-0.15, 0.34)), sdSeg(b, float2(0.08, 0.17), float2(0.15, 0.34))) - 0.008;
+    float aa = smoothstep(e, -e, ant) * (1.0 - a);
+    col = mix(col, float3(0.10, 0.11, 0.13), aa);
+    a = max(a, aa);
+    float tip = min(length(b - float2(-0.15, 0.34)), length(b - float2(0.15, 0.34)));
+    float blink = step(0.5, fract(t * 1.3 + seed));
+    float tg = exp(-tip * tip / 0.0006) * blink;
+    col = mix(col, float3(1.00, 0.15, 0.08) * 2.0, tg);
+    a = max(a, tg);
+    float jet = exp(-(b.x * b.x * 90.0 + pow(b.y + 0.25, 2.0) * 260.0)) * (0.7 + 0.3 * sin(t * 30.0 + seed));
+    col = mix(col, float3(0.30, 0.80, 1.00) * 1.6, jet * (1.0 - a));
+    a = max(a, jet * 0.8);
+  } else if (kind == 2) {
+    float gait = t * 7.0 + seed;
+    float2 b = q - float2(0.0, -0.355 + 0.012 * sin(gait * 2.0));
+    float legs = 9.0;
+    for (int k = 0; k < 3; k++) {
+      float fk = float(k);
+      for (int sgn = -1; sgn <= 1; sgn += 2) {
+        float fs = float(sgn);
+        float lift = max(sin(gait + fk * 2.1 + (fs > 0.0 ? 3.14 : 0.0)), 0.0);
+        float2 hip = float2(fs * 0.10, -0.36 + 0.02 * (1.0 - fk));
+        float2 knee = float2(fs * (0.24 + 0.03 * fk), -0.27 + 0.05 * lift + 0.02 * fk);
+        float2 foot = float2(fs * (0.33 + 0.02 * fk) + 0.03 * cos(gait + fk * 2.1), -0.495 + 0.05 * lift);
+        legs = min(legs, min(sdSeg(q, hip, knee), sdSeg(q, knee, foot)) - 0.012);
+      }
+    }
+    float la = smoothstep(e, -e, legs);
+    col = float3(0.060, 0.045, 0.040);
+    a = la;
+    float body = length(b * float2(1.0, 1.85)) - 0.205;
+    float ba = smoothstep(e, -e, body);
+    float3 shell = float3(0.34, 0.13, 0.04) * (0.40 + 0.95 * smoothstep(0.12, -0.10, -b.y + b.x * 0.3));
+    shell *= 0.72 + 0.28 * step(0.22, fract(b.x * 13.0 + 0.5));                  // the plates of its back
+    shell *= 1.0 - 0.5 * smoothstep(-0.03, -0.09, b.y);
+    float eyes = min(length(b - float2(-0.07, -0.02)), length(b - float2(0.07, -0.02)));
+    shell = mix(shell, float3(1.00, 0.25, 0.05) * (1.4 + 0.6 * sin(t * 9.0 + seed)), smoothstep(0.030, 0.020, eyes));
+    col = mix(col, shell, ba);
+    a = max(a, ba);
+  } else {
+    float sway = 0.025 * sin(t * 1.3 + seed);
+    float up = clamp((q.y + 0.5) / 0.70, 0.0, 1.0);
+    float bx = q.x - sway * up;
+    float hem = 0.025 * sin(q.x * 42.0 + t * 3.0) + 0.012 * sin(q.x * 91.0 - t * 5.0);
+    float body = max(abs(bx) - mix(0.215, 0.125, up), max(q.y - 0.20, -0.47 - q.y + hem));
+    float head = length(float2(bx, q.y - 0.275)) - 0.105;
+    float d = min(body, head);
+    a = smoothstep(e, -e, d);
+    col = float3(0.065, 0.030, 0.115) * (0.55 + 0.45 * sin(bx * 55.0 + 1.0)) * (0.6 + 0.6 * up);
+    col *= 0.82 + 0.18 * step(0.5, fract(q.y * 38.0 - t * 2.0));                 // it is not quite solid: lines run up it
+    col += float3(0.55, 0.20, 1.00) * 0.9 * smoothstep(-0.030, 0.0, d);          // its edge glows
+    float visor = max(abs(bx) - 0.070, abs(q.y - 0.280) - 0.011);
+    col = mix(col, float3(1.00, 0.20, 0.70) * (1.6 + 0.6 * sin(t * 5.0 + seed)), smoothstep(0.004, -0.004, visor));
+    col += float3(1.00, 0.20, 0.70) * 0.5 * exp(-pow((q.y - 0.28) / 0.05, 2.0) - bx * bx * 60.0) * a;
+  }
+  if (state >= 0.0) col = mix(col, float3(1.0), 0.85 * exp(-state * 9.0));
+  else {
+    float k = -state;
+    a *= step(k, hash21(floor(q * 34.0) + seed));
+    col = mix(col, float3(1.00, 0.75, 0.40), 0.6) * (1.0 + 2.5 * k);
+  }
+  return float4(col, a);
 }
 
 static float3 scene(float2 p, float2 uv, U u, texture2d<float> font) {
@@ -138,7 +227,75 @@ static float3 scene(float2 p, float2 uv, U u, texture2d<float> font) {
         c += hue[i] * (smoothstep(0.022, 0.012, d) * 1.8 + 0.0020 / (d * d + 0.0030) + smoothstep(0.012, 0.005, ring) * (0.6 + 0.4 * sin(t * 4.0)) + 0.10 * exp(-dot(q, q) * 1.2)) * f2;
       }
     }
+    // the creatures of the station, each where it stands, the walls hiding what is behind them
+    if (play) {
+      float2 ahead = float2(cos(look), sin(look)), right = float2(-sin(look), cos(look));
+      for (int i = 0; i < 4; i++) {
+        float4 mob = i == 0 ? u.mobA : (i == 1 ? u.mobB : (i == 2 ? u.mobC : u.mobD));
+        int kind = int(mob.z + 0.5);
+        if (kind == 0) continue;
+        float2 rel = mob.xy - eye;
+        float z = dot(rel, ahead);
+        if (z < 0.2 || z > depth + 0.05) continue;
+        float2 q = float2(sx * z - dot(rel, right), sy * z);
+        if (abs(q.x) > 0.52 || abs(q.y) > 0.56) continue;
+        c *= 1.0 - 0.55 * exp(-(q.x * q.x * 22.0 + pow(q.y + 0.5, 2.0) * 500.0)) * step(mob.w, 8.9 + 1.0);      // its shadow on the floor
+        float4 cr = creature(q, kind, mob.w, t, float(i) * 3.7);
+        c = mix(c, cr.rgb * (0.35 + 0.65 * exp(-z * 0.13)) * 1.35, cr.a);
+      }
+      c += float3(0.20, 0.55, 0.65) * 0.22 * exp(-u.gun.x * 16.0);       // the shot lights the way
+    }
     c *= 1.0 - 0.30 * dot(p * float2(0.40, 0.70), p * float2(0.40, 0.70));
+    if (play) {
+      // the sight, the shot's bolt, and the arc pistol in the walker's hand
+      float shot = u.gun.x, kick = exp(-shot * 9.0), charge = 1.0 - exp(-shot * 2.5);
+      float2 aim = float2(0.0, horizon);
+      float ring = abs(length(p - aim) - 0.022);
+      c += float3(0.45, 0.95, 1.00) * 0.55 * (smoothstep(0.004 + px, 0.004 - px, ring) + smoothstep(0.005 + px, 0.005 - px, length(p - aim)));
+      float stride = (eye.x + eye.y) * 2.0;
+      float2 org = float2(0.78 + 0.030 * sin(stride) + 0.020 * kick, bar - 0.035 + 0.014 * abs(cos(stride)) + 0.050 * kick);
+      const float big = 1.55;
+      float2 g = (p - org) / big;
+      const float top = 0.40, lean = -0.52;
+      float2 muzzle = org + float2(lean * (top + 0.02), top + 0.02) * big;
+      float bolt = sdSeg(p, muzzle, aim);
+      c += float3(0.55, 0.95, 1.00) * (1.6 * exp(-bolt * bolt / 0.00004) + 0.35 * exp(-bolt * bolt / 0.0016)) * exp(-shot * 13.0);
+      float up = clamp(g.y / top, 0.0, 1.0);
+      float xc = lean * g.y, w = mix(0.330, 0.135, up);
+      float ax = (g.x - xc) / w;                                       // -1 its left edge, 1 its right
+      // the hand and the grip, under the slide
+      float2 hd = (g - float2(0.30, -0.03)) / float2(0.36, 0.21);
+      float hand = dot(hd, hd) - 1.0;
+      float3 glove = float3(0.050, 0.046, 0.042) * (0.6 + 0.8 * smoothstep(0.6, -0.8, hd.x + hd.y)) * (0.85 + 0.15 * step(0.5, fract(g.x * 26.0 + g.y * 9.0)));
+      glove += float3(0.10, 0.30, 0.36) * 0.25 * charge * exp(-pow(length(g - float2(0.0, 0.10)) / 0.20, 2.0));
+      c = mix(c, glove, smoothstep(0.03, -0.03, hand));
+      float slide = max(abs(g.x - xc) - w, max(-g.y - 0.20, g.y - top));
+      float3 metal = float3(0.115, 0.125, 0.145) * (0.55 + 0.75 * smoothstep(1.0, -1.0, ax)) * (0.80 + 0.30 * vnoise(float2(ax * 3.0, g.y * 60.0)));
+      metal *= 1.0 - 0.28 * step(abs(ax), 0.86) * step(0.34, abs(ax)) * step(0.45, fract(g.y * 24.0)) * step(0.08, g.y) * step(g.y, 0.38);   // the ribs of its coil
+      metal += float3(0.30) * smoothstep(0.10, 0.0, abs(ax + 0.90)) * 0.5;                                 // the lamps along its left edge
+      float chan = smoothstep(0.26, 0.20, abs(ax)) * step(0.03, g.y) * step(g.y, top - 0.03);
+      float flow = 0.55 + 0.45 * sin(g.y * 70.0 - t * 9.0);
+      metal = mix(metal, float3(0.010, 0.020, 0.025) + float3(0.20, 0.90, 1.00) * (0.25 + 1.2 * charge * flow) * smoothstep(0.20, 0.0, abs(ax)), chan);
+      float sights = max(abs(abs(ax) - 0.62) - 0.16, abs(g.y - 0.018) - 0.020);
+      metal = mix(metal, float3(0.20, 0.21, 0.23), smoothstep(0.004, -0.004, sights));
+      metal = mix(metal, float3(0.22, 0.23, 0.25), smoothstep(0.004, -0.004, max(abs(ax) - 0.20, abs(g.y - top + 0.012) - 0.014)));
+      c = mix(c, metal, smoothstep(px, -px, slide));
+      // its back plate, towards us: two screws and the gauge of its charge
+      float2 bd = abs(g - float2(0.0, 0.045)) - float2(0.365, 0.050);
+      float back = length(max(bd, 0.0)) + min(max(bd.x, bd.y), 0.0) - 0.012;
+      float3 plate = float3(0.075, 0.082, 0.095) * (0.65 + 0.6 * smoothstep(-0.06, 0.06, g.y - 0.045)) * (0.85 + 0.25 * vnoise(g * float2(40.0, 9.0)));
+      plate += float3(0.20) * smoothstep(0.020, 0.012, min(length(g - float2(-0.30, 0.045)), length(g - float2(0.30, 0.045))));
+      float gauge = max(abs(g.x) - 0.17, abs(g.y - 0.045) - 0.016);
+      plate = mix(plate, float3(0.004) + float3(0.20, 0.90, 1.00) * 1.3 * step((g.x + 0.17) / 0.34, charge) * step(0.25, fract(g.x * 30.0)), smoothstep(0.003, -0.003, gauge));
+      c = mix(c, plate, smoothstep(px, -px, back));
+      float2 md = (p - muzzle + float2(0.0, 0.02) * big) / (float2(0.135, 0.036) * big);
+      c = mix(c, float3(0.004) + float3(0.20, 0.90, 1.00) * (0.3 + 0.9 * charge) * smoothstep(0.5, 1.0, length(md)), smoothstep(1.0 + 0.08, 1.0 - 0.08, length(md)) * step(g.y, top + 0.03));
+      float mr = length(p - muzzle);
+      float spoke = 0.5 + 0.5 * cos(atan2(p.y - muzzle.y, p.x - muzzle.x) * 6.0 + 1.0);
+      c += float3(0.70, 0.97, 1.00) * (1.8 * exp(-mr * mr / 0.004) + 0.8 * exp(-mr * mr / 0.030) * spoke) * exp(-shot * 20.0);
+      // a creature has reached the walker
+      c = mix(c, float3(0.80, 0.03, 0.02), 0.50 * exp(-u.gun.z * 3.0) * (0.30 + 0.25 * dot(p, p)));
+    }
   } else {
     // the bar: dark metal, three windows of red figures
     float v = (p.y - bar) / (-1.0 - bar);                              // 0 its upper edge, 1 the bottom
@@ -163,13 +320,14 @@ static float3 scene(float2 p, float2 uv, U u, texture2d<float> font) {
         }
         ink += smoothstep(px, -px, length(float2(p.x - cx, abs(p.y - cy) - 0.045)) - 0.014) * (0.5 + 0.5 * cos(fract(u.second) * 6.28318));
       } else {
-        int a = k == 0 ? ss : int(u.cal.z + 0.5);
+        int a = k == 0 ? ss : (play ? int(u.gun.y + 0.5) % 100 : int(u.cal.z + 0.5));      // while it is played: the creatures felled
         for (int j = 0; j < 2; j++) {
           float2 q = (p - float2(cx + (float(j) - 0.5) * 0.19 - (k == 2 ? 0.17 : 0.0), cy)) / em;
           int dgt = j == 0 ? a / 10 : a % 10;
           ink += glyph(font, dgt, q, 0.0); halo += glyph(font, dgt, q, 3.0);
         }
-        if (k == 2) ink += flapWord(font, 0, (p - float2(cx + 0.18, cy)) / 0.105) * 0.9;        // the month beside the day
+        if (k == 2 && !play) ink += flapWord(font, 0, (p - float2(cx + 0.18, cy)) / 0.105) * 0.9;        // the month beside the day
+        if (k == 2 && play) ink += smoothstep(0.007 + px, 0.007 - px, abs(length(p - float2(cx + 0.18, cy)) - 0.045)) + smoothstep(0.012 + px, 0.012 - px, length(p - float2(cx + 0.18, cy)));
       }
     }
     c += red * (clamp(ink, 0.0, 1.0) * 1.5 + halo * 0.35);

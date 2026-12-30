@@ -1,4 +1,5 @@
 // @id nebula
+// @level 2
 // @name.en Nebula
 // @name.ru Туманность
 // @clock corner

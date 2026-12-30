@@ -1,4 +1,5 @@
 // @id roulette
+// @level 2
 // @name.en Roulette
 // @name.ru Рулетка
 // @clock none

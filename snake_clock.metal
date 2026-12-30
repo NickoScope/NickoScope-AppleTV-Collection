@@ -1,4 +1,5 @@
 // @id snake_clock
+// @level 2
 // @name.en Snake clock
 // @name.ru Часы-змейка
 // @clock none

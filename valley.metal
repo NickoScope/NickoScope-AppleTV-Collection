@@ -1,4 +1,5 @@
 // @id valley
+// @level 2
 // @name.en Green valley
 // @name.ru Зелёная долина
 // @clock corner

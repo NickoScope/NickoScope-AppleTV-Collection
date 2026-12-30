@@ -1,4 +1,5 @@
 // @id flow
+// @level 2
 // @name.en Flow
 // @name.ru Потоки
 // @clock corner

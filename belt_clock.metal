@@ -1,4 +1,5 @@
 // @id belt_clock
+// @level 2
 // @name.en Belt clock
 // @name.ru Ленточные часы
 // @clock none

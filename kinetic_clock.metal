@@ -1,4 +1,5 @@
 // @id kinetic_clock
+// @level 2
 // @name.en Kinetic digits
 // @name.ru Кинетические цифры
 // @clock none

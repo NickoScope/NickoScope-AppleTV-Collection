@@ -5,142 +5,152 @@
   "scenes" : [
     {
       "file" : "clock.metal",
-      "hash" : "9e7ee7a8e795b94f",
+      "hash" : "f674a5c4bb325e9b",
       "id" : "clock"
     },
     {
       "file" : "new_year.metal",
-      "hash" : "f7cd94e602df8aa0",
+      "hash" : "312f8acf3fc91e94",
       "id" : "new_year"
     },
     {
       "file" : "las_vegas.metal",
-      "hash" : "accb341ea5993f50",
+      "hash" : "c9054d839fcf8f80",
       "id" : "las_vegas"
     },
     {
       "file" : "lotto.metal",
-      "hash" : "5c2522a0eb2536ac",
+      "hash" : "c21fb8b9d1b21fd0",
       "id" : "lotto"
     },
     {
       "file" : "tourbillon.metal",
-      "hash" : "6c43caef1cb43",
+      "hash" : "f3f3845c543efad7",
       "id" : "tourbillon"
     },
     {
       "file" : "roulette.metal",
-      "hash" : "87d8700b840a664c",
+      "hash" : "e9238bea32d4d0ec",
       "id" : "roulette"
     },
     {
       "file" : "matrix_clock.metal",
-      "hash" : "d78d9b1e5a2bfe6f",
+      "hash" : "4331b80604aa95e7",
       "id" : "matrix_clock"
     },
     {
       "file" : "belt_clock.metal",
-      "hash" : "2bb3403d20e3eed5",
+      "hash" : "ea1b87219041cfcd",
       "id" : "belt_clock"
     },
     {
       "file" : "oceanarium.metal",
-      "hash" : "ea630ad5a8fd86e1",
+      "hash" : "a4790d9f5a382675",
       "id" : "oceanarium"
     },
     {
       "file" : "living_ocean.metal",
-      "hash" : "e988822bed3ebc6",
+      "hash" : "df4ba7d4cd973a16",
       "id" : "living_ocean"
     },
     {
       "file" : "aquarium.metal",
-      "hash" : "306a39a58818c42c",
+      "hash" : "b7bfe543f5d253e0",
       "id" : "aquarium"
     },
     {
       "file" : "flap_clock.metal",
-      "hash" : "ca964c9f86b78e06",
+      "hash" : "cf4c0ae4f4a8df62",
       "id" : "flap_clock"
     },
     {
       "file" : "aurora.metal",
-      "hash" : "1a3bfaea7af110da",
+      "hash" : "a27a684fe854ce3a",
       "id" : "aurora"
     },
     {
       "file" : "nebula.metal",
-      "hash" : "71cb2e9bf6af0a14",
+      "hash" : "4407cabf4f8d11e0",
       "id" : "nebula"
     },
     {
       "file" : "kinetic_clock.metal",
-      "hash" : "7b335a2748c59ade",
+      "hash" : "65240b885fc9f662",
       "id" : "kinetic_clock"
     },
     {
       "file" : "waterfront_dusk.metal",
-      "hash" : "25f7b2983d4b77ea",
+      "hash" : "63b936a0f1759ffe",
       "id" : "waterfront_dusk"
     },
     {
       "file" : "cannes.metal",
-      "hash" : "abfaa7c5c7f153c9",
+      "hash" : "f6ccca0534c87359",
       "id" : "cannes"
     },
     {
       "file" : "valley.metal",
-      "hash" : "4c3ccd9cb5d48697",
+      "hash" : "79f66384596f244b",
       "id" : "valley"
     },
     {
+      "file" : "autumn.metal",
+      "hash" : "64c2d0051f1f05cf",
+      "id" : "autumn"
+    },
+    {
+      "file" : "showreel.metal",
+      "hash" : "6614ee8c2e86e815",
+      "id" : "showreel"
+    },
+    {
       "file" : "laser_clock.metal",
-      "hash" : "94cda2b6e6fc7b2c",
+      "hash" : "a023b5ffd5bd30f0",
       "id" : "laser_clock"
     },
     {
       "file" : "flip_dots.metal",
-      "hash" : "90d3687e538b7971",
+      "hash" : "26cccd3975b30239",
       "id" : "flip_dots"
     },
     {
       "file" : "tetris_clock.metal",
-      "hash" : "d755246a71f0ec83",
+      "hash" : "8fe717539023c2bb",
       "id" : "tetris_clock"
     },
     {
       "file" : "corridor_clock.metal",
-      "hash" : "fb27beacffb67a4",
+      "hash" : "8fae51ed962fa70b",
       "id" : "corridor_clock"
     },
     {
       "file" : "solids.metal",
-      "hash" : "d6b81ea724a6a20",
+      "hash" : "f73c612c16096fb0",
       "id" : "solids"
     },
     {
       "file" : "snake_clock.metal",
-      "hash" : "d64aff5665f374fc",
+      "hash" : "e890b03eb22a4b04",
       "id" : "snake_clock"
     },
     {
       "file" : "kaleidoscope.metal",
-      "hash" : "1c2ff7f5a00e5a1c",
+      "hash" : "e975ba3101c1c9dc",
       "id" : "kaleidoscope"
     },
     {
       "file" : "vortex.metal",
-      "hash" : "ef39a6350dd90799",
+      "hash" : "5e5a7e116238d109",
       "id" : "vortex"
     },
     {
       "file" : "warp.metal",
-      "hash" : "22af0ed039a921e0",
+      "hash" : "44bd6d4dc4f503bc",
       "id" : "warp"
     },
     {
       "file" : "flow.metal",
-      "hash" : "e6abf29ccee8a370",
+      "hash" : "db1832ab40a59b68",
       "id" : "flow"
     }
   ],

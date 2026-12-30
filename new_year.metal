@@ -1,4 +1,5 @@
 // @id new_year
+// @level 2
 // @name.en New Year in Cannes
 // @name.ru Новый год в Каннах
 // @clock none

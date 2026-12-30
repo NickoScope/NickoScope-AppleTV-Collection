@@ -1,4 +1,5 @@
 // @id solids
+// @level 2
 // @name.en Solids
 // @name.ru Многогранники
 // @clock corner

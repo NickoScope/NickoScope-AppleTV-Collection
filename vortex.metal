@@ -1,4 +1,5 @@
 // @id vortex
+// @level 2
 // @name.en Vortex
 // @name.ru Водоворот
 // @clock corner

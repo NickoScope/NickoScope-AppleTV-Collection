@@ -1,4 +1,5 @@
 // @id living_ocean
+// @level 2
 // @name.en Living Ocean
 // @name.ru Живой океан
 // @clock corner

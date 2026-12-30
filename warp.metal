@@ -1,4 +1,5 @@
 // @id warp
+// @level 2
 // @name.en Warp
 // @name.ru Варп
 // @clock corner

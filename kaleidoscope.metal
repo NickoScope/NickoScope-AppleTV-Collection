@@ -1,4 +1,5 @@
 // @id kaleidoscope
+// @level 2
 // @name.en Kaleidoscope
 // @name.ru Калейдоскоп
 // @clock corner

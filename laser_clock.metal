@@ -1,4 +1,5 @@
 // @id laser_clock
+// @level 2
 // @name.en Laser Clock
 // @name.ru Лазерные часы
 // @clock none

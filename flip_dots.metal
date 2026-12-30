@@ -1,4 +1,5 @@
 // @id flip_dots
+// @level 2
 // @name.en Flip-dot clock
 // @name.ru Часы из флип-точек
 // @clock none
