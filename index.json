@@ -84,6 +84,16 @@
       "id" : "waterfront_dusk"
     },
     {
+      "file" : "cannes.metal",
+      "hash" : "abfaa7c5c7f153c9",
+      "id" : "cannes"
+    },
+    {
+      "file" : "valley.metal",
+      "hash" : "4c3ccd9cb5d48697",
+      "id" : "valley"
+    },
+    {
       "file" : "laser_clock.metal",
       "hash" : "94cda2b6e6fc7b2c",
       "id" : "laser_clock"
