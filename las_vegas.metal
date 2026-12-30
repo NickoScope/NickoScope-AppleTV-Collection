@@ -1,5 +1,5 @@
 // @id las_vegas
-// @level 2
+// @level 3
 // @name.en Las Vegas
 // @name.ru Лас-Вегас
 // @clock none

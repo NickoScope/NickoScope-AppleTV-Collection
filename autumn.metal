@@ -1,5 +1,5 @@
 // @id autumn
-// @level 2
+// @level 3
 // @name.en Autumn
 // @name.ru Осень
 // @clock corner

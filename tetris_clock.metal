@@ -1,5 +1,5 @@
 // @id tetris_clock
-// @level 2
+// @level 3
 // @name.en Tetris clock
 // @name.ru Тетрис-часы
 // @clock none

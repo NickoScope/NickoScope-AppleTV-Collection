@@ -1,5 +1,5 @@
 // @id aquarium
-// @level 2
+// @level 3
 // @name.en Aquarium
 // @name.ru Аквариум
 // @clock corner

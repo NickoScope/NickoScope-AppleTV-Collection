@@ -1,5 +1,5 @@
 // @id corridor_clock
-// @level 2
+// @level 3
 // @name.en Corridor clock
 // @name.ru Часы-коридор
 // @clock none

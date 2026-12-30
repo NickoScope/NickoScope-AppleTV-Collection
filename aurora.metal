@@ -1,5 +1,5 @@
 // @id aurora
-// @level 2
+// @level 3
 // @name.en Aurora
 // @name.ru Северное сияние
 // @clock corner

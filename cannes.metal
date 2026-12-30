@@ -1,5 +1,5 @@
 // @id cannes
-// @level 2
+// @level 3
 // @name.en Cannes: fireworks
 // @name.ru Канны: фейерверк
 // @clock none

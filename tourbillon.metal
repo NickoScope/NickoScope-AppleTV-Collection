@@ -1,5 +1,5 @@
 // @id tourbillon
-// @level 2
+// @level 3
 // @name.en Tourbillon
 // @name.ru Турбийон
 // @clock none
