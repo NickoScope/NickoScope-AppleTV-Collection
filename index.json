@@ -89,11 +89,6 @@
       "id" : "cannes"
     },
     {
-      "file" : "valley.metal",
-      "hash" : "764054644974528e",
-      "id" : "valley"
-    },
-    {
       "file" : "autumn.metal",
       "hash" : "9b0859e32d82bc84",
       "id" : "autumn"
@@ -102,11 +97,6 @@
       "file" : "showreel.metal",
       "hash" : "cd2f5aaf47eceec6",
       "id" : "showreel"
-    },
-    {
-      "file" : "reaction.metal",
-      "hash" : "5c9b50a155b91ddf",
-      "id" : "reaction"
     },
     {
       "file" : "laser_clock.metal",
@@ -129,24 +119,9 @@
       "id" : "corridor_clock"
     },
     {
-      "file" : "solids.metal",
-      "hash" : "9412e9825bc79639",
-      "id" : "solids"
-    },
-    {
       "file" : "snake_clock.metal",
       "hash" : "61e2f4f5bd09bc55",
       "id" : "snake_clock"
-    },
-    {
-      "file" : "kaleidoscope.metal",
-      "hash" : "cb993fb73016c9a5",
-      "id" : "kaleidoscope"
-    },
-    {
-      "file" : "vortex.metal",
-      "hash" : "6775ca808189d8bc",
-      "id" : "vortex"
     },
     {
       "file" : "warp.metal",
@@ -159,6 +134,6 @@
       "id" : "flow"
     }
   ],
-  "serial" : 4,
+  "serial" : 5,
   "version" : 1
 }
